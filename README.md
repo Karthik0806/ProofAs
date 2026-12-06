@@ -1,5 +1,7 @@
-# ProofAs
+# ProofAs 
 
+Live: https://proofas.karthiknarravula.dev/
+#
 ProofAs helps candidates find founders at startups with teams in India, write a short introduction, and track follow-ups. The sample directory contains 12 founders across six companies. Email is captured locally by Mailpit and can be read in ProofAs.
 
 ## Run on Windows, macOS, or Linux
