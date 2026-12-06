@@ -1,0 +1,32 @@
+server:
+  address: 127.0.0.1
+  servlet:
+    session:
+      tracking-modes: cookie
+      cookie:
+        http-only: true
+        same-site: strict
+      timeout: 8h
+spring:
+  application:
+    name: proofas
+  datasource:
+    url: jdbc:postgresql://localhost:5433/proofas
+    username: proofas
+    password: proofas_local
+  servlet:
+    multipart:
+      max-file-size: 3MB
+      max-request-size: 4MB
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      "[mail.smtp.connectiontimeout]": 3000
+      "[mail.smtp.timeout]": 5000
+      "[mail.smtp.writetimeout]": 5000
+proofas:
+  mailpit-url: http://127.0.0.1:8025
+  profile-store: postgres
+  mongo-uri: mongodb://localhost:27018/proofas?serverSelectionTimeoutMS=4000
+  pdf-command: pdftotext

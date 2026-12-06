@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find founders at Indian startups and prepare a personal introduction.">
+  <title>ProofAs</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#profile"><span class="brand-mark" aria-hidden="true">P</span>ProofAs</a>
+      <nav id="navigation" aria-label="Workspace" hidden>
+        <a href="#profile">Profile</a>
+        <a href="#discover">Founders</a>
+        <a href="#tracker">Outreach</a>
+        <a href="#inbox">Test inbox</a>
+      </nav>
+      <div id="account" class="account" hidden>
+        <span id="account-email"></span>
+        <button type="button" class="quiet" id="logout">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="auth" class="auth" aria-labelledby="auth-title" hidden>
+      <div class="auth-intro">
+        <h1>Find the right founder.<br>Write a better first email.</h1>
+        <p>Discover founders at Indian startups, see what you have in common, and try your introduction in a local test inbox.</p>
+      </div>
+      <form id="auth-form" class="panel auth-form">
+        <h2 id="auth-title">Sign in</h2>
+        <label>Email<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" maxlength="72" required></label>
+        <p class="muted small" id="password-help" hidden>Use at least 12 characters.</p>
+        <button type="submit" class="button primary" id="auth-submit">Sign in</button>
+        <p class="auth-switch"><span id="auth-prompt">New to ProofAs?</span> <button type="button" class="quiet" id="auth-toggle">Create an account</button></p>
+      </form>
+    </section>
+
+    <section id="profile" class="view" aria-labelledby="profile-heading" hidden>
+      <header class="page-header">
+        <div><h1 id="profile-heading">Your profile</h1><p>These details help ProofAs rank founders and write your introduction.</p></div>
+      </header>
+      <div class="profile-layout">
+        <form id="profile-form" class="panel profile-form">
+          <div class="panel-heading"><h2>Background</h2><button type="button" class="button secondary" id="example">Load sample</button></div>
+          <div class="fields">
+            <label>Full name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your name"></label>
+            <label>School or university<input name="education" maxlength="160" placeholder="e.g. IIT Bombay"></label>
+            <label class="wide">Outreach goal<input name="goal" required maxlength="140" placeholder="e.g. backend engineering internships"></label>
+            <label class="wide">Past companies or experience<input name="experience" maxlength="240" placeholder="e.g. Backend intern at a startup"></label>
+            <label>Skills<input name="skills" maxlength="360" placeholder="Java, PostgreSQL"></label>
+            <label>Interests<input name="interests" maxlength="360" placeholder="Developer tools, payments"></label>
+            <label class="wide">Project to mention<textarea name="project" maxlength="300" rows="3" placeholder="Briefly describe something you built"></textarea></label>
+          </div>
+          <div class="form-footer"><button type="submit" class="button primary">Save and find founders <span aria-hidden="true">→</span></button></div>
+        </form>
+        <section class="panel upload" aria-labelledby="upload-heading">
+          <h2 id="upload-heading">Import a résumé</h2>
+          <p class="muted">Review the extracted details before saving your profile.</p>
+          <form id="upload-form">
+            <label for="resume">PDF or TXT, up to 3 MB</label>
+            <input type="file" accept=".pdf,.txt,application/pdf,text/plain" id="resume" name="file" required>
+            <button type="submit" class="button secondary">Extract details</button>
+          </form>
+          <a class="small text-link" href="/sample-resume.pdf" download>Download sample PDF</a>
+        </section>
+      </div>
+    </section>
+
+    <section id="discover" class="view" aria-labelledby="discover-heading" hidden>
+      <header class="page-header"><div><h1 id="discover-heading">Founders</h1><p>Explore founders at startups with teams in India.</p></div><a class="button secondary" href="#profile">Edit profile</a></header>
+      <div class="panel directory">
+        <div class="directory-tools">
+          <label class="search-label"><span class="sr-only">Search founders</span><input id="search" type="search" placeholder="Search name, startup, or skill"></label>
+          <label><span class="sr-only">Filter by sector</span><select id="sector"><option value="">All sectors</option></select></label>
+          <label><span class="sr-only">Filter by match</span><select id="match-filter"><option value="">All founders</option><option value="matched">Has a match</option></select></label>
+        </div>
+        <div class="listing-meta" id="result-count" role="status">Loading founders…</div>
+        <div class="list-heading list-row" aria-hidden="true"><span>Founder</span><span>Company</span><span>Match reason</span><span></span></div>
+        <div id="founder-list" class="list"></div>
+      </div>
+    </section>
+
+    <section id="tracker" class="view" aria-labelledby="tracker-heading" hidden>
+      <header class="page-header"><div><h1 id="tracker-heading">Outreach</h1><p>Pick up a draft or record a follow-up.</p></div><a class="button secondary" href="#inbox">Open test inbox <span aria-hidden="true">→</span></a></header>
+      <div class="panel directory">
+        <div class="list-heading list-row" aria-hidden="true"><span>Founder</span><span>Subject</span><span>Status</span><span></span></div>
+        <div id="outreach-list" class="list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="inbox" class="view" aria-labelledby="inbox-heading" hidden>
+      <header class="page-header"><div><h1 id="inbox-heading">Test inbox</h1><p>Review the emails captured by Mailpit for your account.</p></div><a class="button secondary" href="#tracker">Back to outreach</a></header>
+      <div class="panel inbox-layout">
+        <aside aria-label="Test attempts" class="inbox-side"><h2>Test attempts</h2><div id="inbox-list"></div></aside>
+        <section class="inbox-reader" aria-labelledby="email-title">
+          <div class="panel-heading"><h2 id="email-title" tabindex="-1">Message preview</h2><button type="button" class="button secondary" id="inbox-refresh" hidden>Refresh</button></div>
+          <p class="muted" id="inbox-feedback" role="status"></p>
+          <div id="email-content" hidden>
+            <p id="email-to" class="mail-to"></p>
+            <div id="email-body" class="email-body"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="founder-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div><h2 id="dialog-title"></h2><p id="dialog-subtitle" class="muted"></p></div>
+      <button class="button secondary close-dialog" type="button" aria-label="Close founder details">Close</button>
+    </div>
+    <div class="dialog-body">
+      <section class="bio" aria-labelledby="bio-heading">
+        <h3 id="bio-heading">Background</h3>
+        <p id="bio-text"></p><p id="bio-education"></p><p id="bio-focus"></p>
+        <div class="source-links"><a id="founder-source" target="_blank" rel="noopener">Founder source ↗</a><a id="startup-source" target="_blank" rel="noopener">Company source ↗</a></div>
+        <div id="evidence"></div>
+      </section>
+      <section aria-labelledby="draft-heading">
+        <div class="panel-heading"><h3 id="draft-heading">Email</h3><button type="button" class="button secondary" id="generate">Generate draft</button><button type="button" class="button secondary" id="open-preview" hidden>Open test preview</button></div>
+        <form id="draft-form" hidden>
+          <label>Subject<input name="subject" maxlength="160" required></label>
+          <label>Message<textarea name="body" rows="9" maxlength="4000" required></textarea></label>
+          <div class="dialog-actions">
+            <p class="muted small">Test mail goes to <strong>preview@example.test</strong>.</p>
+            <button type="button" class="button secondary" id="save-draft">Save draft</button>
+            <button type="submit" class="button primary">Send test</button>
+          </div>
+        </form>
+        <p id="dialog-feedback" role="status" hidden></p>
+      </section>
+      <form id="outcome-form" hidden>
+        <h3>Log an outcome</h3>
+        <label>Outcome
+          <select name="outcome">
+            <option value="NONE">No follow-up yet</option><option value="REPLIED">Replied</option>
+            <option value="CALL_BOOKED">Call booked</option><option value="CLOSED">Closed</option>
+          </select>
+        </label>
+        <label>Notes<textarea name="note" rows="2" maxlength="1200" placeholder="Add a short note"></textarea></label>
+        <button type="submit" class="button secondary">Save outcome</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

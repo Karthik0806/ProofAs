@@ -1,0 +1,7 @@
+Riya Rao
+Education: IIT Bombay
+Experience: Worked on a student developer-tools project
+Skills: Java, Spring Boot, PostgreSQL, GraphQL, API development, Testing automation
+Interests: Developer tools, payments, data infrastructure
+Project: I built a Spring Boot API for tracking campus events and added integration tests.
+Goal: backend engineering internships
